@@ -34,7 +34,8 @@ function MedicinesView({ query }) {
             className={`rounded-lg px-3 py-1.5 text-sm font-medium ${filter === f ? 'bg-navy text-white' : 'bg-mist text-muted hover:text-ink'}`}>{f}</button>
         ))}
       </div>
-      <table className="w-full text-sm">
+      <div className="overflow-x-auto">
+      <table className="w-full min-w-[40rem] text-sm">
         <thead className="text-left text-xs text-muted">
           <tr><th className="w-8" /><th className="pb-2 font-medium">Medicine</th><th className="pb-2 font-medium">In stock</th><th className="pb-2 font-medium">Next expiry</th><th className="pb-2 font-medium">Wholesale price</th><th className="pb-2 font-medium">Status</th></tr>
         </thead>
@@ -88,6 +89,7 @@ function MedicinesView({ query }) {
           {rows.length === 0 && <tr><td colSpan={6} className="py-10 text-center text-muted">No medicines match. Clear the search or filter, or add a new medicine.</td></tr>}
         </tbody>
       </table>
+      </div>
     </>
   )
 }

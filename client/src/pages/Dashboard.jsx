@@ -91,6 +91,7 @@ export default function Dashboard() {
 
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
         <Card title="Recent wholesale orders" className="lg:col-span-2" action={<Link to="/orders" className="text-sm font-semibold text-teal">View all orders</Link>}>
+          <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="text-left text-xs text-muted">
               <tr><th className="pb-2 font-medium">Invoice</th><th className="pb-2 font-medium">Customer</th><th className="pb-2 font-medium">Amount</th><th className="pb-2 font-medium">Payment</th></tr>
@@ -106,6 +107,7 @@ export default function Dashboard() {
               ))}
             </tbody>
           </table>
+          </div>
         </Card>
 
         <Card title="Inventory alerts" action={<Link to="/stock" className="text-sm font-semibold text-teal">View stock</Link>}>

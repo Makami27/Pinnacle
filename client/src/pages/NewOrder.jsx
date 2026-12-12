@@ -91,6 +91,7 @@ export default function NewOrder() {
           {priced.length === 0 ? (
             <p className="py-10 text-center text-sm text-muted">No medicines yet. Search above to add the first one.</p>
           ) : (
+            <div className="overflow-x-auto">
             <table className="mt-4 w-full text-sm">
               <thead className="text-left text-xs text-muted"><tr><th className="pb-2 font-medium">Medicine</th><th className="pb-2 font-medium">Price</th><th className="pb-2 font-medium">Packs</th><th className="pb-2 text-right font-medium">Total</th><th /></tr></thead>
               <tbody>
@@ -110,6 +111,7 @@ export default function NewOrder() {
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </Card>
 

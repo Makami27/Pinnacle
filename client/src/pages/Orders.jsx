@@ -36,7 +36,8 @@ export default function Orders() {
         <Link to="/orders/new" className="rounded-lg bg-teal px-4 py-2.5 text-sm font-semibold text-white">New order</Link>
       </PageHeader>
       <Card>
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[40rem] text-sm">
           <thead className="text-left text-xs text-muted">
             <tr><th className="w-8" /><th className="pb-2 font-medium">Invoice</th><th className="pb-2 font-medium">Customer</th><th className="pb-2 font-medium">Amount</th><th className="pb-2 font-medium">Balance</th><th className="pb-2 font-medium">Payment</th><th className="pb-2 font-medium">Fulfilment</th></tr>
           </thead>
@@ -94,6 +95,7 @@ export default function Orders() {
             {rows.length === 0 && <tr><td colSpan={7} className="py-10 text-center text-muted">Nothing here. Every order in this view is done.</td></tr>}
           </tbody>
         </table>
+        </div>
       </Card>
     </>
   )

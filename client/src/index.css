@@ -13,7 +13,14 @@
   --color-muted: #5b6b7f;
   --color-amber: #e8a33d;
   --color-danger: #b4372f;
+  --animate-drawer-in: drawer-in 180ms ease-out;
+  @keyframes drawer-in {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
 }
 
 body { margin: 0; background: var(--color-mist); color: var(--color-ink); font-family: var(--font-sans); }
 :focus-visible { outline: 2px solid var(--color-teal); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) { .animate-drawer-in { animation: none; } }

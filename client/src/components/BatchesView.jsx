@@ -33,7 +33,8 @@ export default function BatchesView({ query }) {
           ))}
         </div>
       </div>
-      <table className="w-full text-sm">
+      <div className="overflow-x-auto">
+      <table className="w-full min-w-[40rem] text-sm">
         <thead className="text-left text-xs text-muted">
           <tr><th className="w-8" /><th className="pb-2 font-medium">Batch</th><th className="pb-2 font-medium">Medicine</th><th className="pb-2 font-medium">Packs left</th><th className="pb-2 font-medium">Received</th><th className="pb-2 font-medium">Expiry</th><th className="pb-2 font-medium">Days left</th><th className="pb-2 font-medium">Status</th></tr>
         </thead>
@@ -70,6 +71,7 @@ export default function BatchesView({ query }) {
           {rows.length === 0 && <tr><td colSpan={8} className="py-10 text-center text-muted">No batches match. Try another filter or search.</td></tr>}
         </tbody>
       </table>
+      </div>
     </>
   )
 }

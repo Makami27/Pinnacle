@@ -43,10 +43,12 @@ function Sales({ products, orders }) {
         </div>
       </Card>
       <Card title="Best-selling medicines" className="mt-4">
+        <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="text-left text-xs text-muted"><tr><th className={th}>Medicine</th><th className={th}>Packs sold</th><th className={th}>Revenue</th></tr></thead>
           <tbody>{top.map((t) => <tr key={t.name} className="border-t border-line"><td className="py-3 font-medium">{t.name}</td><td>{t.packs.toLocaleString()}</td><td>{naira(t.revenue)}</td></tr>)}</tbody>
         </table>
+        </div>
         <p className="mt-3 text-xs text-muted">Sample 30-day baseline plus any orders created in this session.</p>
       </Card>
     </>
@@ -72,10 +74,12 @@ function InventoryValue({ products, batches }) {
       </div>
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
         <Card title="Valuation by medicine" className="lg:col-span-2">
+          <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="text-left text-xs text-muted"><tr><th className={th}>Medicine</th><th className={th}>Packs</th><th className={th}>At cost</th><th className={th}>At wholesale</th></tr></thead>
             <tbody>{rows.map((r) => <tr key={r.p.id} className="border-t border-line"><td className="py-3 font-medium">{r.p.name}</td><td>{r.s.toLocaleString()}</td><td>{naira(r.cost)}</td><td>{naira(r.sale)}</td></tr>)}</tbody>
           </table>
+          </div>
         </Card>
         <Card title="Cost value by category (₦M)">
           <div className="h-72">
@@ -115,12 +119,14 @@ function Expiring({ products, batches }) {
       </div>
       <Card title="Batches expiring within 6 months" className="mt-4">
         {list.length === 0 ? <p className="py-6 text-center text-sm text-muted">No batches expire in the next 6 months.</p> : (
+          <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="text-left text-xs text-muted"><tr><th className={th}>Batch</th><th className={th}>Medicine</th><th className={th}>Packs</th><th className={th}>Expiry</th><th className={th}>Days left</th><th className={th}>Value at cost</th></tr></thead>
             <tbody>{list.map((i) => (
               <tr key={i.batch} className="border-t border-line"><td className="py-3 font-medium">{i.batch}</td><td>{i.p.name}</td><td>{i.qty}</td><td>{fmtDate(i.expiry)}</td><td className={i.days <= 90 ? 'font-semibold text-danger' : ''}>{i.days > 0 ? i.days : 'Expired'}</td><td>{naira(i.value)}</td></tr>
             ))}</tbody>
           </table>
+          </div>
         )}
       </Card>
     </>
@@ -142,6 +148,7 @@ function Balances({ customers, orders }) {
       </div>
       <Card title="Who owes what" className="mt-4">
         {rows.length === 0 ? <p className="py-6 text-center text-sm text-muted">No outstanding balances. Every order is paid.</p> : (
+          <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="text-left text-xs text-muted"><tr><th className={th}>Customer</th><th className={th}>Open invoices</th><th className={th}>Balance</th><th className={`${th} w-1/3`}>Share of total</th></tr></thead>
             <tbody>{rows.map((r) => (
@@ -152,6 +159,7 @@ function Balances({ customers, orders }) {
               </tr>
             ))}</tbody>
           </table>
+          </div>
         )}
       </Card>
     </>

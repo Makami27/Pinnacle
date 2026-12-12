@@ -51,7 +51,8 @@ export default function Customers() {
             ))}
           </div>
         </div>
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[40rem] text-sm">
           <thead className="text-left text-xs text-muted">
             <tr><th className="w-8" /><th className="pb-2 font-medium">Customer</th><th className="pb-2 font-medium">Discount</th><th className="pb-2 font-medium">Orders</th><th className="pb-2 font-medium">Total purchased</th><th className="pb-2 font-medium">Outstanding</th><th className="pb-2 font-medium">Last order</th></tr>
           </thead>
@@ -91,6 +92,7 @@ export default function Customers() {
             {rows.length === 0 && <tr><td colSpan={7} className="py-10 text-center text-muted">No customers match your search.</td></tr>}
           </tbody>
         </table>
+        </div>
       </Card>
     </>
   )
